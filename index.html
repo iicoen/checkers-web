@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>משחק דמקה</title>
+<meta name="claude:search" content="A Hebrew checkers (draughts, damka) game played in the browser on a wooden board against a burgundy background. Play against the computer at three levels or against another person on the same screen, with undo, move history and possible moves marked. A terminal view plays the same game with typed moves such as B3C4.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700&family=Secular+One&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <section class="table">
+    <p id="status" role="status"></p>
+    <div id="board" dir="ltr" role="group" aria-label="לוח דמקה"></div>
+    <div id="terminal" hidden>
+      <div id="screen" dir="ltr" aria-hidden="true"></div>
+      <div id="log" role="log"></div>
+      <form id="typed">
+        <label for="line">מהלך, למשל B3C4</label>
+        <input id="line" dir="ltr" autocomplete="off" autocapitalize="characters" spellcheck="false">
+        <button>Enter</button>
+      </form>
+    </div>
+  </section>
+
+  <section class="side">
+    <h1>דמקה</h1>
+    <div class="score">
+      <div><i class="disc b"></i><span>שחור</span><b id="count-b"></b></div>
+      <div><i class="disc w"></i><span>לבן</span><b id="count-w"></b></div>
+    </div>
+    <div class="buttons">
+      <button id="new" class="main">משחק חדש</button>
+      <button id="undo">ביטול מהלך</button>
+      <button id="view" aria-pressed="false">מצב טרמינל</button>
+    </div>
+    <div class="options">
+      <label for="mode">משחקים
+        <select id="mode">
+          <option value="w">נגד המחשב, אני לבן</option>
+          <option value="b">נגד המחשב, אני שחור</option>
+          <option value="two">שני שחקנים</option>
+        </select>
+      </label>
+      <label for="level">רמת המחשב
+        <select id="level">
+          <option value="1">קל</option>
+          <option value="4" selected>בינוני</option>
+          <option value="6">קשה</option>
+        </select>
+      </label>
+    </div>
+    <details>
+      <summary>מהלכי המשחק</summary>
+      <ol id="moves" dir="ltr"></ol>
+    </details>
+    <details>
+      <summary>החוקים</summary>
+      <ul>
+        <li>השחור מתחיל. חייל זז משבצת אחת קדימה באלכסון ואוכל בקפיצה.</li>
+        <li><b>שריפה:</b> מי שיכול היה לאכול ולא אכל, מאבד כלי שיכול היה לאכול.</li>
+        <li><b>תור נוסף:</b> אחרי אכילה, אותו כלי חייב להמשיך לאכול אם אפשר, גם אחורה.</li>
+        <li>חייל שמגיע לשורה האחרונה נעשה מלך, וזז לכל מרחק באלכסון.</li>
+        <li>תיקו: כשלשחקן בתורו אין מהלך, או אחרי 60 מהלכי מלך רצופים בלי אכילה.</li>
+      </ul>
+    </details>
+  </section>
+</main>
+<script src="rules.js"></script>
+<script src="computer.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
